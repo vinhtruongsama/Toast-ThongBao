@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- button tab -->
+      <div>
+      <button onclick="ShowToastSuccess();"  class="btn btn--size-m btn--success">Success button</button>
+        <button onclick="ShowToastInfo();" class="btn btn--size-m btn--danger">Info button</button>
+        <button onclick="ShowToastWarn();" class="btn btn--size-m btn--warn">Warn button</button>
+    </div>
+    <div>
+    <!--Toast tab  -->
+    <div id="toast"></div>
+<!-- scrip -->
+ <script>
+  function toast({
+      title= '',
+      message='',
+      type='',
+      duration= 3000
+  })
+  {
+
+    const main = document.getElementById('toast');
+    if(main){
+      const toast = document.createElement('div')
+      // auto remove Toast
+       const autoRemoveID = setTimeout(function(){
+          main.removeChild(toast);
+          
+        }, duration +1000);
+      
+        // when click -> remove Toast
+      toast.onclick = function(e){
+        if(e.target.closest('.toast__close')){
+          main.removeChild(toast);
+          clearTimeout(autoRemoveID);
+        }
+      }
+      const icons = {
+        success : 'fa-solid fa-circle-check',
+        info:'fa-solid fa-circle-info',
+        warn:'fa-solid fa-exclamation',
+      };
+      const icon = icons[type]; 
+      const delay = (duration/1000).toFixed(2);
+      toast.classList.add('toast',`toast--${type}`);
+      toast.style.animation=`slideInLeft ease 0.3s, fadeOut linear 1s ${delay}s forwards`;
+      toast.innerHTML=`
+      <div class="toast__icon"><i class="${icon}"></i></div>
+        <div class="toast__body">
+          <h3 class="toast__title">${title}</h3>
+          <p class="toast__msg">
+            ${message}
+          </p>
+        </div>
+        <div class="toast__icon toast__close">
+          <i class="fa-regular fa-circle-xmark"></i>
+        </div>
+        `;
+        main.appendChild(toast);
+
+       
+    }
+ }
+
+ function ShowToastSuccess(){
+  toast({
+      title: 'Thành công!',
+      message: 'Bạn đã đăng ký thành công tài khoản',
+      type:'success',
+      duration:1000
+  });
+ }
+ function ShowToastInfo(){
+  toast({
+      title: 'Thông báo!',
+      message: 'Bạn cần cập nhật thông tin tài khoản',
+      type:'info',
+      duration:5000})
+ }
+ function ShowToastWarn(){
+  toast({
+      title: 'Cảnh báo!',
+      message: 'Bạn chưa lưu dữ liệu',
+      type:'warn',
+      duration:5000})
+ }
+
+ </script>
+  </body>
+</html>
